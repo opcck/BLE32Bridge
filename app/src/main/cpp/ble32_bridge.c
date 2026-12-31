@@ -45,7 +45,7 @@ static int create_uinput_keyboard(void) {
     ioctl(ufd, UI_SET_EVBIT, EV_KEY);
     ioctl(ufd, UI_SET_EVBIT, EV_SYN);
 
-    const int keys[] = {KEY_F5, KEY_F6, KEY_F7, KEY_F8, KEY_F9};
+    const int keys[] = {BTN_0, BTN_1, BTN_2, BTN_3, BTN_4};
     for (size_t i = 0; i < sizeof(keys) / sizeof(keys[0]); i++) {
         ioctl(ufd, UI_SET_KEYBIT, keys[i]);
     }
@@ -72,7 +72,7 @@ static int create_uinput_keyboard(void) {
         return -1;
     }
 
-    log_msg("[就绪] 已创建虚拟键盘设备: BLE-3-2 Virtual Keys (F5~F9)");
+    log_msg("[就绪] 已创建虚拟按键设备: BLE-3-2 Virtual Keys (BUTTON_1~BUTTON_5)");
     return ufd;
 }
 
@@ -91,7 +91,7 @@ static void emit_key(int ufd, int keycode, const char *label) {
     ev.value = 0;
     write(ufd, &ev, sizeof(ev));
 
-    usleep(25000);
+    usleep(50000);
 
     memset(&ev, 0, sizeof(ev));
     ev.type = EV_KEY;
@@ -182,18 +182,18 @@ static void dispatch_gesture(int ufd, int dx, int dy, int thresh_x, int thresh_y
     int ady = dy < 0 ? -dy : dy;
 
     if (adx < thresh_x && ady < thresh_y) {
-        emit_key(ufd, KEY_F9, "中键点击 -> F9");
+        emit_key(ufd, BTN_4, "中键点击 -> BUTTON_5");
     } else if (ady >= adx) {
         if (dy < 0) {
-            emit_key(ufd, KEY_F5, "短按上滑 (Y减小) -> F5");
+            emit_key(ufd, BTN_0, "短按上滑 (Y减小) -> BUTTON_1");
         } else {
-            emit_key(ufd, KEY_F6, "短按下滑 (Y增大) -> F6");
+            emit_key(ufd, BTN_1, "短按下滑 (Y增大) -> BUTTON_2");
         }
     } else {
         if (dx < 0) {
-            emit_key(ufd, KEY_F7, "短按左滑 (X减小) -> F7");
+            emit_key(ufd, BTN_2, "短按左滑 (X减小) -> BUTTON_3");
         } else {
-            emit_key(ufd, KEY_F8, "短按右滑 (X增大) -> F8");
+            emit_key(ufd, BTN_3, "短按右滑 (X增大) -> BUTTON_4");
         }
     }
 }

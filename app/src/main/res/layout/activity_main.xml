@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:lineSpacingExtra="4dp"
-            android:text="• 短按上滑 (Y减小)  →  键盘 F5\n• 短按下滑 (Y增大)  →  键盘 F6\n• 短按左滑 (X减小)  →  键盘 F7\n• 短按右滑 (X增大)  →  键盘 F8\n• 短按中键点击       →  键盘 F9\n• 长按上 / 下        →  保持原生 音量+ / 音量-"
+            android:text="• 短按上滑 (Y减小)  →  BUTTON_1\n• 短按下滑 (Y增大)  →  BUTTON_2\n• 短按左滑 (X减小)  →  BUTTON_3\n• 短按右滑 (X增大)  →  BUTTON_4\n• 短按中键点击       →  BUTTON_5\n• 长按上 / 下        →  保持原生 音量+ / 音量-"
             android:textColor="#3C4043"
             android:textSize="13sp" />
     </LinearLayout>

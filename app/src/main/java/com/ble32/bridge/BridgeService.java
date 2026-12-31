@@ -99,7 +99,7 @@ public class BridgeService extends Service {
 
         Notification notif = nb
                 .setContentTitle("BLE-3-2 按键桥接运行中")
-                .setContentText("正在拦截触摸手势并转为标准虚拟按键 (F5~F9)")
+                .setContentText("正在拦截触摸手势并转为标准虚拟按键 (BUTTON_1~5)")
                 .setSmallIcon(android.R.drawable.stat_sys_data_bluetooth)
                 .setContentIntent(pi)
                 .setOngoing(true)
